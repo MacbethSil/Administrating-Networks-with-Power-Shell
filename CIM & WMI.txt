@@ -1,0 +1,27 @@
+------------------------------------------------------------------------------------------------------------
+
+Querying Info - WMI
+Get-WmiObject –namespace root\cimv2 –list | Where Name –like '*configuration*' | Sort Name
+Get-WmiObject –Class Win32_NetworkAdapterConfiguration | Where DHCPEnabled –eq $False | Select IPAddress
+Get-WmiObject –namespace root\cimv2 –list | Where Name –like '*operating*' | Sort Name
+Get-WmiObject –Class Win32_OperatingSystem | Get-Member
+Get-WmiObject –Class Win32_OperatingSystem | Select Version,ServicePackMajorVersion,BuildNumber
+Get-WmiObject –namespace root\cimv2 –list | Where Name –like '*system*' | Sort Name
+Get-WmiObject –class Win32_ComputerSystem | Format-List –Property *
+Get-WmiObject –class Win32_ComputerSystem | Select Manufacturer,Model,@{n='RAM';e={$PSItem.TotalPhysicalMemory}}
+Get-WmiObject –namespace root\cimv2 –list | Where Name –like '*service*' | Sort Name
+Get-WmiObject –Class Win32_Service | FL *
+Get-WmiObject –Class Win32_Service –Filter "Name LIKE 'S%'" | Select Name,State,StartName
+
+Querying Info - CIM
+Get-WmiObject –namespace root\cimv2 –list | Where Name –like '*user*' | Sort Name
+Get-CimInstance –Class Win32_UserAccount | Get-Member
+Get-CimInstance –Class Win32_UserAccount | Format-Table –Property Caption,Domain,SID,FullName,Name
+Get-WmiObject –namespace root\cimv2 –list | Where Name –like '*bios*' | Sort Name
+Get-CimInstance –Class Win32_BIOS
+Get-CimInstance –Classname Win32_NetworkAdapterConfiguration
+Get-CimInstance –Classname Win32_NetworkAdapterConfiguration –ComputerName <>
+Get-WmiObject –namespace root\cimv2 –list | Where Name –like '*group*' | Sort Name
+Get-CimInstance –ClassName Win32_Group –ComputerName <>
+
+------------------------------------------------------------------------------------------------------------

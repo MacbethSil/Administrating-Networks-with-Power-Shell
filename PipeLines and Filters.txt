@@ -1,0 +1,48 @@
+------------------------------------------------------------------------------------------------------------
+
+Selecting and sorting:
+
+The main task is to produce lists of management information from the
+computers in your environment
+Get-Date
+Get-Date | Get-Member
+Get-Date | Select-Object -Property Day
+Get-Date | Select-Object -Property Day | Format-List
+Get-Command -Name "<*Hotfix*>"
+Get-HotFix | Get-Member
+Get-Hotfix | Select-Object –Property HotFixID,InstalledOn,InstalledBy
+Get-Hotfix | Select-Object –Property HotFixID,@{n='HotFixAge';e={(NewTimeSpan -Start $PSItem.InstalledOn).Days}},InstalledBy
+Get-DhcpServerv4Scope
+get-help Get-DhcpServerv4Scope
+Get-DHCPServerv4Scope –ComputerName <>
+Get-DHCPServerv4Scope –ComputerName <> | Select-Object –Property ScopeId,SubnetMask,Name | fl
+Get-Command -Name "*FirewallRule*"
+Get-NetFirewallRule
+get-help Get-NetFirewallRule
+Get-NetFirewallRule –Enabled True
+Get-NetFirewallRule –Enabled True | Format-Table -wrap
+Get-NetFirewallRule –Enabled True | Select-Object –Property DisplayName,Profile,Direction,Action | Sort-Object –Property Profile, DisplayName | ft -GroupBy Profile
+
+Filtering objects out of the pipeline: 
+
+Get-ADUser -Filter * -SearchBase "OU=<>,DC=<>"
+Get-EventLog -LogName Security | Where EventID -eq 4624 | Measure-Object | fw
+Get-ControlPanelItem
+Get-Service | Where-Object -Property Status -EQ "<>"
+Get-ADUser -Filter * -Properties title | Where-Object -Property title -EQ
+"<>"
+
+Sending Output to a File:
+
+Get-ADUser -Filter * -SearchBase "OU=<>,DC=<>" -Properties Name,Department,City | Select-Object -Property name,department,city | Sort-Object -Property name
+Get-ADUser -Filter * -SearchBase "OU=<>,DC=<>" | Set-ADUser -Office '<>'
+Get-ADUser -Filter * -SearchBase "OU=<>,DC=<>" -Properties Name,Department,City,office
+Get-Help ConvertTo-Html
+Get-ADUser -Filter * -SearchBase "OU=<>,DC=<>" -Properties Name,Department,City,office | Select-Object -Property
+name,department,city | Sort-Object -Property name | ConvertTo-Html –Property Name,Department,City -PreContent Users | Out-File -FilePath <>:\<>.html
+Invoke-Expression <>:\<>.html
+Get-ADUser -Filter * -SearchBase "OU=<>,DC=<>" -Properties Name,Department,City,office | Select-Object -Property
+name,department,city | Sort-Object -Property name | Export-Clixml <>:\<>.xml
+Get-ADUser -Filter * -Properties * | Sort-Object -Property name | Export-Csv <>:\<>.csv
+
+------------------------------------------------------------------------------------------------------------

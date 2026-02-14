@@ -1,0 +1,36 @@
+------------------------------------------------------------------------------------------------------------
+
+Administrating Active Directory:
+
+--- General ---
+
+Get-ADUser -Identity <> -Properties <>
+Get-ADPrincipalGroupMembership <>
+Add-ADGroupMember -Identity <> -Members <>
+Set-ADAccountPassword -Identity <> -NewPassword (ConvertTo-SecureString -AsPlainText '<>' -Force)
+
+--- New User ---
+
+New-ADUser -Name <> -DisplayName <> -GivenName <> -Surname <> -SamAccountName <> -Path "OU=<>,DC=<>" -EmailAddress "<>" -Department <> -Enabled: $true -AccountPassword (ConvertTo-SecureString -AsPlainText "<>" -Force) -ChangePasswordAtLogon: $true
+
+--- New Computer Account ---
+
+New-ADComputer -Name <> -Path "OU=<>,DC=<>"
+
+------------------------------------------------------------------------------------------------------------
+
+Network Settings:
+
+Get-NetAdapter
+Get-NetIPAddress -InterfaceAlias <> -AddressFamily IPv4/IPv6
+Get-NetIPConfiguration -InterfaceAlias <>
+Get-DnsClientServerAddress -InterfaceAlias <>
+Remove-NetIPAddress -InterfaceAlias <> -IPAddress <> -PrefixLength 24 -DefaultGateway 172.16.1.1 
+Set-NetIPInterface -InterfaceAlias <> -Dhcp Enabled/Disabled
+New-NetFirewallRule -DisplayName "<>" -Direction Inbound -Protocol ICMPv4/ICMPv6 -IcmpType <number> -RemoteAddress <ip> -Action Block
+
+Web Server:
+Get-WindowsFeature -ComputerName <>
+Install-WindowsFeature -ComputerName <> -Name <>
+
+------------------------------------------------------------------------------------------------------------

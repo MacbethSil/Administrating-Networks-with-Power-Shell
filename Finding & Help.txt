@@ -1,0 +1,19 @@
+------------------------------------------------------------------------------------------------------------
+
+Finding:
+
+Add-DnsServerResourceRecord
+New-NetIPAddress
+Block-FileShareAccess
+Test-Connection -ComputerName <>
+Get-NetFirewallRule -Enabled True/False
+Stop-Service -name <>
+Suspend-PrintJob
+Get-Content 
+
+Help:
+
+get-help
+get-help Get-ADUser -Parameter 
+
+------------------------------------------------------------------------------------------------------------

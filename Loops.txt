@@ -1,0 +1,22 @@
+------------------------------------------------------------------------------------------------------------
+
+Foreach loops:
+
+$var = Get-ADUser -Filter * foreach ($ADuser in $var) { Write-Host $ADuser.samaccountname -ForegroundColor <color> }
+
+$var1 = Get-ADGroupMember -Identity helpdesk foreach ($var2 in $var1) { Set-ADAccountPassword -Identity $var2.name -NewPassword (ConvertToSecureString -AsPlainText '<>' -Force) }
+
+$var3 = Get-ADComputer -Filter * -SearchBase "CN=<>,DC=<>" foreach ($var4 in $var3) { Test-Connection -ComputerName $var4.DNSHostName -ErrorAction SilentlyContinue -Count <> }
+
+Using Loops:
+
+$varpasswordlength = 80
+$varpassword = "" 
+for ($i = 1; $i -lt $varpasswordlength; $i++) { $varrand = Get-Random -Minimum <num> -Maximum <num> $varrandchar = [char]$varrand $varpassword += $varrandchar }
+
+$todaydate = Get-Date
+$path = "\\<>\<>"
+$year = $todaydate.Year
+for ($i = 1; $i -lt 13; $i++) { $month = Get-Date -Year $year -Month $i -Format "MMM" $dir = "{0}\{1}\{2}-{1}" -f ( $path,$year,$month ) New-Item -path $dir -ItemType Directory }
+
+------------------------------------------------------------------------------------------------------------

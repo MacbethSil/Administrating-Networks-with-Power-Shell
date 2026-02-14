@@ -1,0 +1,28 @@
+------------------------------------------------------------------------------------------------------------
+
+Remote Files:
+
+Get-Help New-Item -full
+New-Item -Path "\\<>\C$\<>" -ItemType Directory
+Get-Help New-PSDrive -Full
+New-PSDrive –Name <> –Root \\<>\c$\<> –PSProvider FileSystem
+Get-Help Set-Location -Full
+Set-Location -Path <>:
+Get-ChildItem
+
+Regisrty Keys:
+
+New-Item –Path <>:\<> –Name <>
+Set-Location <>:\<>\<>
+New-ItemProperty -Path <>:\<>\<> -Name "<>" –Value "<>"
+Get-ItemProperty -Name <>
+
+AD Groups:
+
+Import-Module ActiveDirectory
+New-PSDrive -Name “<>” -Root “CN=users,DC=JBH,DC=Local” -PSProvider ActiveDirectory
+Set-Location “<>:”
+New-Item -ItemType group -Path . -Name “CN=<>”
+Get-ChildItem
+
+------------------------------------------------------------------------------------------------------------

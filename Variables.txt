@@ -1,0 +1,41 @@
+------------------------------------------------------------------------------------------------------------
+
+Variable Types:
+
+$VAR = "<>:\<>\"
+$VAR.GetType()
+$VAR | Get-Member
+$VAR1 = "<>.txt"
+$VAR += $VAR1
+$VAR.Replace("<>:","<>:")
+$VAR = $VAR.Replace("<>:","<>:")
+$VAR2 = Get-Date
+$VAR2.GetType()
+$VAR2 | Get-Member
+$VAR1 = [string]$VAR2.Year + "-" + $VAR2.Month + "-" + $VAR2.Day + "-" + $VAR2.Hour + "-" + $VAR2.Minute + ".txt"
+$cutOffDate = $VAR2.AddDays(-30)
+Get-ADUser -Properties LastLogonDate -Filter {LastLogonDate -gt $cutOffDate}
+
+Arrays:
+
+$arrayusers = Get-ADUser -Filter {Department -eq "<>"} -Properties Department
+$arrayusers.count
+$arrayuser[<>]
+$arrayusers | Set-ADUser -Department "<1>"
+$arrayusers | Format-Table Name,Department
+Get-ADUser -Filter {Department -eq "<>"}
+Get-ADUser -Filter {Department -eq "<1>"}
+[System.Collections.ArrayList]$computers="<>","<>""
+$arraycomputers.IsFixedSize
+$arraycomputers.Add("<>")
+$arraycomputers.Remove("<>") .
+
+Hash Tables:
+
+$hashtablevar=@{"<name>"="<mail>.com";"<name1>"="<mail1>.com";"<name2>"="<mail2>.com"}
+$hashtablevar.<name2>
+$hashtablevar.<name2>="<mail2>.com"
+$hashtablevar.Add("<name3>","<name3>.<name4>")
+$hashtablevar.Remove("<name>")
+
+------------------------------------------------------------------------------------------------------------

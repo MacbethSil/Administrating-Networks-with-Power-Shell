@@ -1,0 +1,21 @@
+------------------------------------------------------------------------------------------------------------
+
+Statements:
+
+$var = "<>:\<>"
+New-Item -Path "<>:\<>" -ItemType Directory
+if (test-path $var) { Write-Host "<>" -ForegroundColor <color> } 
+else { New-Item -Path "<>:\<>" -ItemType Directory } 
+
+Compression Operators:
+
+$var1 = Get-Service -Name <service name>
+if ($var1.Status -eq 'Running') { Write-Host '<>' -ForegroundColor <color> } 
+else { Write-Host "<> $($var1.status.ToString())." -ForegroundColor <color> } 
+
+$var2 = (Get-Volume -DriveLetter <> | Measure-Object -Property SizeRemaining -Sum).Sum /<>gb
+if ($var2 -gt "100") { Write-Host "<> $var2 GB" -ForegroundColor <color> }
+elseif ($var2 -lt "100") { Write-Host "<>" -ForegroundColor <color> }
+elseif ($var2 -eq "100") { Write-Host "<>" }
+
+------------------------------------------------------------------------------------------------------------
